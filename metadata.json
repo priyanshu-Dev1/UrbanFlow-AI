@@ -1,0 +1,6 @@
+{
+  "name": "UrbanFlow AI",
+  "description": "Smart Urban Water Intelligence prototype for monitoring waterlogging, explainable heuristic risk scoring, browser-local civic reporting, and what-if drainage simulations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
