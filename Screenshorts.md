@@ -7,7 +7,8 @@
 Live Demo: [https://urban-flow-ai-five.vercel.app/](https://urban-flow-ai-five.vercel.app/)  
 GitHub: [https://github.com/priyanshu-Dev1/UrbanFlow-AI](https://github.com/priyanshu-Dev1/UrbanFlow-AI)
 
-> **Prototype Note:** UrbanFlow AI is a browser-local decision-support prototype built on an illustrative dataset modeled around eight Mumbai monsoon wards. Scoring is deterministic and rule-based, not machine learning, and no live municipal sensors or backend services are connected.
+> **Prototype Note:** UrbanFlow AI is a browser-local decision-support prototype built on an illustrative dataset modeled around eight Mumbai monsoon wards. Scoring is deterministic and rule-based, not machine learning, and no live municipal sensors or backend services are connected.  
+> **Document Note:** Retained for repository history (note the filename spelling `Screenshorts.md`). The current primary overview and PDF companion are [`docs/UrbanFlow_AI_Project_Overview.md`](./docs/UrbanFlow_AI_Project_Overview.md) and [`docs/UrbanFlow_AI_Project_Overview.pdf`](./docs/UrbanFlow_AI_Project_Overview.pdf).
 
 ---
 
@@ -40,27 +41,39 @@ Instead of pretending to be an automated sensor network, it focuses on making hu
 UrbanFlow AI is organized into five focused modules that share the same underlying dataset and risk calculations.
 
 - **Command Dashboard** — An executive snapshot of active reports, baseline ward risk across eight Mumbai demo wards, the top operational priorities, and an operational-only data quality index.
-- **City Risk Map** — An interactive OpenStreetMap view showing incidents by ward, drainage-efficiency overlays, category and source filters, and clear visual separation for simulated drills. *(Implemented in the live app; no screenshot is included in the current PDF evidence packet.)*
+- **City Risk Map** — An interactive OpenStreetMap view showing incidents by ward, drainage-efficiency overlays, category and source filters (including `Citizen Report`), and clear visual separation for simulated drills.
 - **Report Issue** — A guided intake form with strict coordinate and measurement validation, an interactive location pin, optional photo compression, source classification, and a live evidence quality preview.
 - **Analytics & Simulation** — A deterministic stress-testing workspace where teams adjust rainfall, drainage efficiency, desilting coverage, and coastal tide level, compare baseline against projected risk, and save named scenarios locally.
 - **Action Center** — The triage desk with search, ward and source filters, strictly ranked operational and simulated queues, inline `Why?` score explanations, status updates with an audit trail, and safe CSV/JSON exports.
 
-### Actual Product Screenshots
+### Actual Product Screenshots (9 Verified Captures)
 
-![Command Dashboard showing KPI summary, ward baseline risk chart, and operational priority queue](./screenshots/dashboard-desktop.png)
-*Command Dashboard — Active operational reports (`8`), separated drills (`2`), baseline ward risk index, and operational-only data quality (`81%`).*
+![Command Dashboard showing KPI summary, ward baseline risk chart, and operational priority queue](./docs/screenshots/dashboard-desktop.png)
+*Command Dashboard (`1351 × 641 px`) — Active operational reports (`8`), separated drills (`2`), baseline ward risk index, and operational-only data quality (`81%`).*
 
-![Report Issue form showing validation feedback and Evidence Quality Preview](./screenshots/report-issue-validation.png)
-*Report Issue — Invalid coordinates rejected inline, `Citizen Report` provenance selected, and live completeness preview honestly reporting `0% Limited Evidence`.*
+![City Risk Map showing dark OpenStreetMap Mumbai basemap, Citizen Report filter chip, ward zones, dashed simulated drill rings, and UF-2404 inspector panel](./docs/screenshots/city-risk-map.png)
+*City Risk Map (`1440 × 900 px`, current build) — Loaded dark OpenStreetMap view with `Citizen Report` filter chip, ward zones, dashed simulated drill rings, `10 operational · 2 simulated` legend, `Browser-Local Storage` sidebar label, and the `UF-2404` inspector panel.*
 
-![Analytics and Simulation showing rainfall and tide stress test across eight wards](./screenshots/analytics-simulation.png)
-*Analytics & Simulation — `135 mm/hr` rainfall and high tide raise the illustrative city average from `47` to `76` (`+29`), placing all eight demo wards in High or Critical bands.*
+![Report Issue form showing validation feedback and Evidence Quality Preview](./docs/screenshots/report-issue-validation.png)
+*Report Issue (`1351 × 641 px`) — Invalid coordinates rejected inline, `Citizen Report` provenance selected, and live completeness preview honestly reporting `0% Limited Evidence`.*
 
-![Action Center showing expanded Why calculation for UF-2404](./screenshots/action-center-why-breakdown.png)
-*Action Center — Expandable `Why?` breakdown for `UF-2404` (`20 + 18 + 17 + 19 + 8 = 82 / 100`), surfacing missing photo evidence alongside the heuristic score.*
+![Analytics and Simulation showing rainfall and tide stress test controls and baseline vs simulated chart](./docs/screenshots/analytics-simulation.png)
+*Analytics & Simulation (`1351 × 641 px`) — `135 mm/hr` rainfall and high tide raise the illustrative city average from `47` to `76` (`+29`), placing all eight demo wards in High or Critical bands.*
 
-![Action Center showing isolated Simulated Drill Queue and Resolved Incidents archive](./screenshots/action-center-simulated-queue.png)
-*Action Center — `Simulated Drill Queue (2)` stays isolated below the operational queue with plan-review-only actions, followed by the `Resolved Incidents (2)` archive.*
+![Analytics and Simulation showing full eight-ward baseline vs simulated comparison table](./docs/screenshots/analytics-simulation-wards.png)
+*Analytics & Simulation, All 8 Wards (`1351 × 641 px`) — Complete projected ward breakdown (`L: 59 → 90 Critical` down to `A: 33 → 59 High`).*
+
+![Analytics and Simulation showing saved simulation scenarios, issue category chart, static 7-day trend, and dataset quality audit](./docs/screenshots/analytics-trend-quality.png)
+*Analytics & Simulation, Scenarios & Audit (`1351 × 641 px`) — Saved local stress-test snapshots (`+29`, `+35`), category counts, static illustrative 7-day trend, and quality audit (`81%`).*
+
+![Action Center showing filters, status tabs, export controls, and top rows of the Live/Reported Operational Priority Queue](./docs/screenshots/action-center-dual-queue.png)
+*Action Center, Operational Queue (`1351 × 641 px`) — Filters, `Export CSV (12)` / `JSON`, synced status tabs, and top five operational priorities (`82`–`67`).*
+
+![Action Center showing expanded Why calculation for UF-2404](./docs/screenshots/action-center-why-breakdown.png)
+*Action Center, `Why?` Breakdown (`1351 × 641 px`) — Expandable calculation for `UF-2404` (`20 + 18 + 17 + 19 + 8 = 82 / 100`), surfacing missing photo evidence alongside the heuristic score.*
+
+![Action Center showing isolated Simulated Drill Queue and Resolved Incidents archive](./docs/screenshots/action-center-simulated-queue.png)
+*Action Center, Queue Isolation (`1351 × 641 px`) — `Simulated Drill Queue (2)` stays isolated below the operational queue with plan-review-only actions, followed by the `Resolved Incidents (2)` archive.*
 
 ---
 
@@ -142,5 +155,5 @@ All `24/24` automated unit tests pass (`npm test`), covering risk scoring, prove
 
 - **Live Demo:** [https://urban-flow-ai-five.vercel.app/](https://urban-flow-ai-five.vercel.app/)
 - **GitHub Repository:** [https://github.com/priyanshu-Dev1/UrbanFlow-AI](https://github.com/priyanshu-Dev1/UrbanFlow-AI)
-- **Additional Screenshots:** Saved in `docs/screenshots/` *(note: the current 8-page evidence PDF does not include a City Risk Map screenshot).*
+- **Screenshots:** All 9 verified PNGs are stored in [`docs/screenshots/`](./docs/screenshots/) (including the freshly captured `city-risk-map.png`). The separate historical 8-page PDF evidence attachment predates the City Risk Map capture; [`docs/UrbanFlow_AI_Project_Overview.pdf`](./docs/UrbanFlow_AI_Project_Overview.pdf) includes all 9 captures.
 - **License:** MIT — `Copyright (c) 2026 priyanshu-Dev1`

@@ -243,7 +243,7 @@ Source attachment: **`UrbanFlow_AI_Screenshot_Evidence_Updated_b8829934.pdf`** (
 | **07** | **Action Center: Expanded `Why?` Calculation** | Shows the expanded arithmetic breakdown for **`UF-2404`** (*Mithi River bank auxiliary pump trip*): **`20 + 18 + 17 + 19 + 8 = 82 / 100`**, per-factor caps, provenance rationale, *Missing / unreliable evidence: Photo evidence*, and heuristic disclaimer. |
 | **08** | **Action Center: Simulated Drill Queue** | Demonstrates strict queue isolation: **Simulated Drill Queue (2)** (`UF-2407` `84 Critical`, `UF-2409` `52 Moderate`, both capped at `60%` quality with plan-review-only actions) separated below the operational queue, followed by **Resolved Incidents (2)** (`UF-2410` `12 Low`, `UF-2411` `9 Low` residual scores). |
 
-> **Evidence Note:** The **City Risk Map** screen is implemented in `src/components/CityRiskMap.tsx` and documented in `TESTING.md`, but is **not included** in the 8-page PDF screenshot attachment above. Capturing a live City Risk Map screenshot is recommended as an optional visual supplement if the hackathon portal permits additional pages.
+> **Evidence Note:** The **City Risk Map** screen is not inside the separate historical 8-page PDF evidence attachment above, but a fresh `1440 × 900 px` capture from the current application (`docs/screenshots/city-risk-map.png`, showing the `Citizen Report` filter chip and `Browser-Local Storage` sidebar label) is committed in [`docs/screenshots/`](./screenshots/) and embedded alongside the other 8 PNGs in [`docs/UrbanFlow_AI_Project_Overview.pdf`](./UrbanFlow_AI_Project_Overview.pdf).
 
 ---
 
@@ -269,6 +269,8 @@ Source attachment: **`UrbanFlow_AI_Screenshot_Evidence_Updated_b8829934.pdf`** (
 ## 12. Live Demo & Quick Links
 
 - **Live Deployed Prototype:** https://urban-flow-ai-five.vercel.app/
+- **GitHub Repository:** https://github.com/priyanshu-Dev1/UrbanFlow-AI
+- **Illustrated Project Overview (PDF):** [`docs/UrbanFlow_AI_Project_Overview.pdf`](./UrbanFlow_AI_Project_Overview.pdf)
 - **Local Development:** `npm install && npm run dev` → `http://localhost:3000`
 - **Verification Commands:** `npm test` · `npm run lint` · `npm run build`
 - **Supporting Repository Docs:** `README.md`, `ARCHITECTURE.md`, `TESTING.md`, `DEMO_SCRIPT.md`, `LICENSE`

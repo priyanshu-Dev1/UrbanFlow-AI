@@ -4,7 +4,9 @@
 
 An interactive urban water intelligence platform for reporting water-related issues, visualizing city risks, analyzing reports, and supporting operational decision-making.
 
-🌐 **Live Demo:** https://urban-flow-ai-five.vercel.app/
+🌐 **Live Demo:** https://urban-flow-ai-five.vercel.app/  
+💻 **GitHub Repository:** https://github.com/priyanshu-Dev1/UrbanFlow-AI  
+📄 **Documentation:** [Project Overview (PDF)](./docs/UrbanFlow_AI_Project_Overview.pdf) · [Project Overview (Markdown)](./docs/UrbanFlow_AI_Project_Overview.md) · [Architecture](./ARCHITECTURE.md) · [Testing & QA](./TESTING.md) · [Demo Script](./DEMO_SCRIPT.md) · [Technical Dossier](./docs/HACKATHON_SUBMISSION.md)
 
 > **Prototype Transparency Notice:** UrbanFlow AI is a **client-side, browser-local decision-support prototype** built for the *UrbanForge: Engineering Tomorrow’s Cities* hackathon. It uses **illustrative demo seed data** modeled around 8 Mumbai monsoon wards and **deterministic, rule-based heuristic scoring**. It does **not** connect to live municipal sensors, weather APIs, a backend server, or an LLM/ML inference pipeline, and its heuristic risk scores are **not** scientifically validated predictions.
 
@@ -186,12 +188,43 @@ See [TESTING.md](./TESTING.md) for the full automated and browser QA report, ver
 
 ## Screenshots
 
-> *No fake screenshots are committed in this repository.* Follow [docs/screenshots/README.md](./docs/screenshots/README.md) to capture these five real screenshots manually before submitting:
-> - `docs/screenshots/dashboard-desktop.png` — Command Dashboard (KPIs, ward chart, operational queue)
-> - `docs/screenshots/city-risk-map.png` — City Risk Map with Ward Zones and dashed Simulated Drill marker
-> - `docs/screenshots/report-issue-validation.png` — Report Issue live Evidence Quality Preview & validation
-> - `docs/screenshots/analytics-simulation.png` — What-If Rainfall & Drainage Simulation
-> - `docs/screenshots/action-center-dual-queue.png` — Separated Operational & Simulated queues with inline `Why?`
+All **9 verified PNG screenshots** are stored in [`docs/screenshots/`](./docs/screenshots/) (index: [docs/screenshots/README.md](./docs/screenshots/README.md)). See the full-width illustrated layout in [`docs/UrbanFlow_AI_Project_Overview.pdf`](./docs/UrbanFlow_AI_Project_Overview.pdf).
+
+### 1. Command Dashboard
+![Command Dashboard showing KPI summary, ward baseline risk chart, and operational priority queue](./docs/screenshots/dashboard-desktop.png)
+*`1351 × 641 px` — Active operational reports (`8`), separated simulated drills (`2`), ward baseline risk index, and operational-only data quality (`81%`).*
+
+### 2. City Risk Map *(freshly captured from current build)*
+![City Risk Map showing dark OpenStreetMap Mumbai basemap, Citizen Report filter chip, ward zones, dashed simulated drill rings, and UF-2404 inspector panel](./docs/screenshots/city-risk-map.png)
+*`1440 × 900 px` — Loaded dark OpenStreetMap tiles with `Citizen Report` filter chip, `10 operational · 2 simulated` legend, `Browser-Local Storage` sidebar label, dashed simulated drill rings, and the `UF-2404` inspector panel.*
+
+### 3. Report Issue — Validation & Live Evidence Preview
+![Report Issue form showing validation feedback and Evidence Quality Preview](./docs/screenshots/report-issue-validation.png)
+*`1351 × 641 px` — Invalid coordinates (`999`, `12abc`) rejected inline, `Citizen Report` selected, and live completeness preview honestly reporting `0% Limited Evidence`.*
+
+### 4. Analytics & Simulation — Controls & Chart
+![Analytics and Simulation showing rainfall and tide stress test controls and baseline vs simulated chart](./docs/screenshots/analytics-simulation.png)
+*`1351 × 641 px` — `135 mm/hr` rainfall, `75%` drainage efficiency, `55%` desilting, and `High` tide raise the city average from `47` to `76` (`+29`, `8/8` High/Critical wards).*
+
+### 5. Analytics & Simulation — Complete 8-Ward Breakdown
+![Analytics and Simulation showing full eight-ward baseline vs simulated comparison table](./docs/screenshots/analytics-simulation-wards.png)
+*`1351 × 641 px` — Full projected table for all eight demo wards (`L: 59 → 90 Critical` down to `A: 33 → 59 High`).*
+
+### 6. Analytics & Simulation — Saved Scenarios, Trend & Quality Audit
+![Analytics and Simulation showing saved simulation scenarios, issue category chart, static 7-day trend, and dataset quality audit](./docs/screenshots/analytics-trend-quality.png)
+*`1351 × 641 px` — Saved local scenarios (`+29` and `+35`), category counts, static illustrative 7-day trend, and Dataset Transparency & Quality Audit (`81%` operational confidence).*
+
+### 7. Action Center — Operational Priority Queue
+![Action Center showing filters, status tabs, export controls, and top rows of the Live/Reported Operational Priority Queue](./docs/screenshots/action-center-dual-queue.png)
+*`1351 × 641 px` — Filters, `Export CSV (12)` / `JSON`, synced status tabs, and top five operational priorities ranked descending (`82` down to `67`).*
+
+### 8. Action Center — Explainable `Why?` Score Breakdown
+![Action Center showing expanded Why calculation for UF-2404](./docs/screenshots/action-center-why-breakdown.png)
+*`1351 × 641 px` — Expanded `Why?` calculation for `UF-2404` (`20 + 18 + 17 + 19 + 8 = 82 / 100`) flagging missing photo evidence.*
+
+### 9. Action Center — Simulated Drill Queue & Resolved Archive
+![Action Center showing isolated Simulated Drill Queue and Resolved Incidents archive](./docs/screenshots/action-center-simulated-queue.png)
+*`1351 × 641 px` — `Simulated Drill Queue (2)` isolated with plan-review-only guidance, followed by `Resolved Incidents (2)`.*
 
 ---
 
@@ -207,18 +240,75 @@ See [TESTING.md](./TESTING.md) for the full automated and browser QA report, ver
 
 ---
 
-## Future Roadmap
+## Development Process
 
+### Challenges Encountered
+- **Separating provenance from status without leakage:** Keeping `Observed`, `Citizen Report`, and `Simulated` distinct from workflow states (`Reported` → `Resolved`) so training drills never distort operational KPIs, ward cluster density, risk simulations, or crew assignments.
+- **Strict input validation without guessing:** Rejecting malformed decimals (e.g., `"12abc"`), out-of-range coordinates/measurements, invalid photo MIME types, `> 6 MB` files, and undecodable images while transparently lowering evidence quality instead of fabricating missing values.
+- **Browser-local storage resilience:** Supporting `IndexedDB → localStorage → in-memory` fallback paths, surfacing `QuotaExceededError` and corrupt JSON cleanly, normalizing legacy `'synced'` flags to `'local_saved'`, and removing orphaned `audit_logs` entries on report deletion.
+- **Client-side safety & chart stability:** Preventing Recharts `0×0` layout warnings (`MeasuredChartBox`), neutralizing spreadsheet formula injection in CSV exports (including tab-prefixed strings), and HTML-escaping Leaflet tooltip content.
+- **Documentation & visual evidence consistency:** Producing legible full-width PDF documentation from native-resolution screenshots and keeping documentation notes and captures aligned with the live UI (`city-risk-map.png` refreshed against the current build).
+
+### Key Accomplishments
+- Built **five cohesive modules** (`Command Dashboard`, `City Risk Map`, `Report Issue`, `Analytics & Simulation`, `Action Center`) driven by one memoized canonical `riskMap` and local dataset.
+- Delivered **explainable rule-based scoring** with expandable inline `Why?` arithmetic equations and a live *Evidence Quality Preview*.
+- Implemented **strict dual-queue isolation** separating operational incidents from synthetic drills, with crew-dispatch guardrails enforced in domain logic.
+- Verified **`24/24` passing automated unit tests** (`npm test`), clean TypeScript checks (`tsc --noEmit`), clean production build (`vite build`), and live Vercel deployment alongside **9 verified PNG screenshots**.
+
+### Lessons Learned
+- **Transparency beats faux automation:** Explicitly marking illustrative data, heuristic weights, missing measurements, and browser-local storage produces a far more trustworthy civic prototype than claiming unverified AI or sensor accuracy.
+- **Pure domain logic pays off:** Keeping validation, scoring, partitioning, simulation, and CSV escaping in pure functions (`src/lib/analytics.ts`) made edge cases fast and reliable to test without a browser.
+- **Audit documentation against the live build:** Checking every screenshot, README claim, and license notice directly against actual files caught stale placeholders and an outdated map screenshot before submission.
+
+### Future Improvements
 1. **Live Environmental Ingestion:** Integrate public rainfall/weather telemetry (e.g., Open-Meteo) with explicit *Live vs. Demo Fallback* provenance badges.
-2. **Backend API & Role-Based Workflows:** Add authenticated municipal APIs with distinct citizen, field-inspector, and dispatcher roles plus real server sync.
-3. **Human-in-the-Loop Multimodal Triage:** Add optional server-side AI photo/text extraction to assist intake classification while keeping operator verification mandatory.
-4. **True PWA Offline Support:** Add a Web App Manifest, Service Worker app-shell caching, and tile-caching strategy.
-5. **Real GIS & Deduplication:** Replace circular ward overlays with GeoJSON municipal boundaries, drainage contours, and spatio-temporal duplicate-report clustering.
+2. **Backend API & Role-Based Workflows:** Add authenticated municipal APIs with distinct citizen, field-inspector, and dispatcher roles plus true server sync.
+3. **Human-in-the-Loop Multimodal Triage:** Add optional server-side photo/text extraction to assist intake classification while keeping operator verification mandatory.
+4. **True PWA Offline Support:** Add a Web App Manifest, Service Worker app-shell caching, and bounded tile-caching strategy.
+5. **Real GIS, Deduplication & Polish:** Replace uniform `1,350 m` circular overlays with official municipal GeoJSON boundaries, add spatio-temporal duplicate-report clustering, code-split Leaflet/Recharts bundles, and add modal `Tab` focus trapping/restoration.
+
+---
+
+## Originality & External Resource Attribution
+
+### Original Implementation
+The **UrbanFlow AI** application interface (`src/components/*`), pure risk/validation/simulation/CSV engine (`src/lib/analytics.ts`), local persistence layer (`src/lib/db.ts`), Mumbai ward illustrative seed dataset (`src/lib/seedData.ts`), automated unit test suites (`src/lib/*.test.ts`), and project documentation were authored for the *UrbanForge: Engineering Tomorrow’s Cities* hackathon and are licensed under the [MIT License](./LICENSE) (`Copyright (c) 2026 priyanshu-Dev1`).
+
+### Starter-Template Components & Unused Dependencies
+The workspace starter template included three packages that remain in `package.json` but are **not imported or called anywhere in `src/`** (`metadata.json` declares `"majorCapabilities": []`):
+- `@google/genai` (`2.32.0`, Apache-2.0)
+- `express` (`4.22.3`, MIT)
+- `dotenv` (`17.4.2`, BSD-2-Clause)
+
+### Third-Party Libraries & External Resources
+Exact installed versions and SPDX licenses verified from `node_modules/*/package.json`:
+
+| Resource | Version | License / Attribution | Role |
+| :--- | :--- | :--- | :--- |
+| **React** & **React DOM** | `19.3.1` | MIT | UI component framework |
+| **Vite** | `8.4.4` | MIT | Dev server & production bundler |
+| **Tailwind CSS** & `@tailwindcss/vite` | `4.3.5` | MIT | Utility CSS & design tokens |
+| **Lucide React** | `0.546.0` | ISC | Vector UI iconography |
+| **Recharts** | `3.11.3` | MIT | Dashboard & analytics charts |
+| **Leaflet** | `1.9.4` | BSD-2-Clause | Interactive map rendering |
+| **TypeScript** | `7.1.2` | Apache-2.0 | Static type checking |
+| **tsx** | `4.23.16` | MIT | Running `node:test` suites |
+| **OpenStreetMap** tiles | External service | **ODbL** — `© OpenStreetMap contributors` | Map raster tiles (`tile.openstreetmap.org`, credited in-app in `CityRiskMap.tsx` & `IssueReportForm.tsx`) |
+| **Google Fonts** (`DM Sans`, `IBM Plex Mono`, `Plus Jakarta Sans`) | External CDN (`index.html`) | Per-family licenses via Google Fonts (verify individual font terms before self-hosting) | Web typography |
+
+### Bundled Illustrative Demo Photos (`src/assets/images/`)
+Three JPEG assets are bundled strictly as illustrative demo photos for seed incidents (`1200 × 896 px` each):
+- `report_waterlogging_road_1797753877725.jpg` (`1,075,794 B`)
+- `report_drain_blockage_1797753878708.jpg` (`997,191 B`)
+- `report_underpass_flood_1797753880371.jpg` (`1,015,570 B`)
+
+- **Verified embedded provenance:** Inspecting file metadata reveals embedded **C2PA** manifests (`specVersion 2.4.0`, signed by `Google C2PA Media Services 1P ICA G3`) recording `"Created by Google Generative AI."`, IPTC `trainedAlgorithmicMedia`, and `"Added imperceptible SynthId watermark."` These are **AI-generated illustrative images—not real municipal field photographs.**
+- **License status:** **`UNKNOWN`** — no explicit redistribution license string is embedded in the image metadata or documented in the repository. **Recommendation:** Verify the applicable platform terms of use or replace these three files with explicitly licensed photos (e.g., CC0 / CC BY or original photographs) prior to broad public redistribution.
 
 ---
 
 ## Project Status, License & Contributions
 
 - **Status:** Hackathon submission prototype (*UrbanForge: Engineering Tomorrow’s Cities*). Not deployed for live municipal emergency operations.
-- **License:** Distributed under the [MIT License](./LICENSE). **Action required before publishing:** replace `[YEAR]` and `[YOUR NAME OR ORGANIZATION]` inside `LICENSE`.
-- **Contributions:** Issues and pull requests are welcome once the repository owner completes the `LICENSE` placeholder and publishes the repo.
+- **License:** Distributed under the [MIT License](./LICENSE) — `Copyright (c) 2026 priyanshu-Dev1`.
+- **Contributions:** Issues and pull requests are welcome on [GitHub](https://github.com/priyanshu-Dev1/UrbanFlow-AI).
