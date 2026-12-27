@@ -1,4 +1,10 @@
-# UrbanFlow AI — Smart Urban Water Intelligence
+# UrbanFlow AI
+
+**Smart Urban Water Intelligence**
+
+An interactive urban water intelligence platform for reporting water-related issues, visualizing city risks, analyzing reports, and supporting operational decision-making.
+
+🌐 **Live Demo:** https://urban-flow-ai-five.vercel.app/
 
 > **Prototype Transparency Notice:** UrbanFlow AI is a **client-side, browser-local decision-support prototype** built for the *UrbanForge: Engineering Tomorrow’s Cities* hackathon. It uses **illustrative demo seed data** modeled around 8 Mumbai monsoon wards and **deterministic, rule-based heuristic scoring**. It does **not** connect to live municipal sensors, weather APIs, a backend server, or an LLM/ML inference pipeline, and its heuristic risk scores are **not** scientifically validated predictions.
 
